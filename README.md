@@ -1,5 +1,7 @@
 # alpha-backtest-rs
 
+[![CI](https://github.com/mueezahmed455/alpha-backtest-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/mueezahmed455/alpha-backtest-rs/actions/workflows/ci.yml)
+
 Causal, event-driven backtesting harness in pure Rust (`std` only, edition 2024, zero external crates).
 
 ## What's included

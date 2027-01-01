@@ -341,7 +341,7 @@ impl Backtester {
             equity_curve.push(cash_equity + unrealized);
 
             let signal = strategy.on_bar(bar);
-            if !matches!(signal, -1 | 0 | 1) {
+            if !matches!(signal, -1..=1) {
                 return Err(BacktestError::new(format!(
                     "strategy emitted invalid signal {signal}; expected -1, 0, or 1"
                 )));
@@ -525,12 +525,14 @@ fn max_drawdown_from_equity(initial_equity: f64, equity_curve: &[f64]) -> f64 {
     max_dd
 }
 
+pub type WalkForwardSplit = (Range<usize>, Range<usize>);
+
 pub fn walk_forward_splits(
     n_bars: usize,
     train_len: usize,
     test_len: usize,
     step: usize,
-) -> Result<Vec<(Range<usize>, Range<usize>)>, BacktestError> {
+) -> Result<Vec<WalkForwardSplit>, BacktestError> {
     if train_len == 0 || test_len == 0 || step == 0 {
         return Err(BacktestError::new(
             "train_len, test_len, and step must all be > 0",
